@@ -1,0 +1,2207 @@
+:root {
+    --base: #1e1e2e;
+    --mantle: #181825;
+    --crust: #11111b;
+
+    /* Liquid glass tokens — single source of truth for every surface/state.
+       surface0/1/2 are dark-tinted (not white) so light --text stays legible
+       regardless of what's behind the blur - a bright wallpaper under a white
+       frosted panel was the main cause of "hard to read" text in menus. */
+    --glass-bar: rgba(255, 255, 255, 0.08);
+    /* main bar, most transparent */
+    --surface0: rgba(0, 0, 0, 0.24);
+    /* base glass fill / hairline border */
+    --surface1: rgba(0, 0, 0, 0.38);
+    /* hover fill / standard border */
+    --surface2: rgba(0, 0, 0, 0.52);
+    /* pressed / active / emphasis border */
+    --glass-highlight: rgba(255, 255, 255, 0.28);
+    /* neutral selected/checked fill */
+    --glass-ring: rgba(255, 255, 255, 0.9);
+    /* crisp edge for focus/selection, replaces lavender rings */
+    --glass-gradient: linear-gradient(180deg, var(--surface1), var(--surface0));
+    --glass-primary: rgba(255, 255, 255, 0.30);
+    /* primary action button (Add) */
+    --glass-primary-hover: rgba(255, 255, 255, 0.42);
+
+    --overlay0: #6c7086;
+    --overlay1: #7f849c;
+    --overlay2: #9399b2;
+    --text: #cdd6f4;
+    --subtext0: #a6adc8;
+    --subtext1: #bac2de;
+    --lavender: #b4befe;
+    --blue: #89b4fa;
+    --sapphire: #74c7ec;
+    --sky: #89dceb;
+    --teal: #94e2d5;
+    --green: #a6e3a1;
+    --yellow: #f9e2af;
+    --peach: #fab387;
+    --maroon: #eba0ac;
+    --red: #f38ba8;
+    --mauve: #cba6f7;
+    --pink: #f5c2e7;
+    --flamingo: #f2cdcd;
+    --rosewater: #f5e0dc
+}
+
+* {
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65), 0 0 2px rgba(0, 0, 0, 0.5);
+}
+
+QMenu {
+    background: var(--glass-gradient);
+    border: 1px solid var(--surface1);
+    border-radius: 10px;
+    color: var(--text);
+}
+
+.context-menu {
+    background: var(--glass-gradient);
+    border: 1px solid var(--surface1);
+}
+
+.context-menu::item {
+    background-color: transparent;
+    padding: 7px 12px;
+    margin: 3px 6px;
+    border-radius: 5px;
+    min-width: 90px
+}
+
+.context-menu::item:selected {
+    background-color: var(--surface1);
+    color: var(--text)
+}
+
+.context-menu::item:checked {
+    color: var(--lavender)
+}
+
+.context-menu::item:pressed {
+    background-color: var(--surface2)
+}
+
+.context-menu::item:disabled {
+    color: var(--overlay0)
+}
+
+.context-menu::separator {
+    height: 1px;
+    background-color: var(--surface1);
+    margin: 3px 7px
+}
+
+* {
+    font-size: 13px;
+    font-family: "Space Grotesk", "Segoe UI Variable Display", "Segoe UI", "JetBrainsMono NFP", "JetBrainsMono Nerd Font Propo", sans-serif;
+    color: var(--text);
+    margin: 0;
+    padding: 0;
+    border: none
+}
+
+/* Icon glyphs live in the Private Use Area, which Space Grotesk doesn't cover -
+   pin every icon element back to the Nerd Font so glyphs keep rendering.
+   NOTE: Segoe Fluent Icons is deliberately NOT in this fallback chain - its PUA
+   codepoints collide with unrelated Nerd Font glyphs (e.g. it broke the disk
+   icon). Widgets that genuinely need Segoe Fluent Icons (control_center,
+   media_lite, and the newer bluetooth/wifi popups) get an explicit single-font
+   pin on their own selector further down instead of sharing this fallback. */
+.widget .icon,
+.icon {
+    font-family: "JetBrainsMono NFP", "JetBrainsMono Nerd Font Propo", monospace
+}
+
+.yasb-bar {
+    background: var(--glass-bar);
+    border-radius: 16px;
+}
+
+.widget {
+    padding: 0 5px;
+    color: var(--text)
+}
+
+.widget .widget-container {
+    border-radius: 12px;
+    padding: 2px 8px;
+}
+
+.widget .widget-container:hover {
+    background-color: var(--surface0);
+}
+
+.widget .label,
+.widget .icon {
+    color: var(--text);
+    padding: 0 3px;
+    font-weight: 500
+}
+
+.widget .icon {
+    font-size: 14px;
+    font-weight: 400
+}
+
+/* Widgets with no single brand colour (nothing to tint hover with) still get
+   the same light hover treatment as the coloured ones, instead of falling
+   back to the default dark surface0 - that mismatch was the "some hovers are
+   white, some are black" inconsistency. */
+.config .widget-container:hover,
+.recycle-bin-widget .widget-container:hover,
+.open-meteo-widget .widget-container:hover,
+.notification-widget .widget-container:hover,
+.pomodoro-widget .widget-container:hover,
+.battery-widget .widget-container:hover,
+.control-center-widget .widget-container:hover,
+.media-lite-widget .widget-container:hover {
+    background-color: rgba(255, 255, 255, 0.14);
+}
+
+.container-left,
+.container-center,
+.container-right {
+    margin: 0;
+    padding: 0
+}
+
+/* Every blurred popup, single source of truth */
+.notes-menu,
+.todo-menu,
+.todo-menu .app-dialog,
+.claude-usage-menu,
+.github-menu,
+.traffic-menu,
+.cpu-popup,
+.memory-popup,
+.gpu-popup,
+.pomodoro-menu,
+.audio-menu,
+.wifi-menu,
+.brightness-menu,
+.open-meteo-card,
+.power-menu-popup,
+.clock-popup.calendar,
+.wallpapers-gallery-window,
+.control-center-menu,
+.media-lite-menu,
+.bluetooth-menu {
+    background: var(--glass-gradient);
+    border: 1px solid var(--surface1);
+    border-radius: 14px;
+}
+
+QScrollBar:vertical {
+    background-color: #0003;
+    width: 8px;
+    border-radius: 4px
+}
+
+QScrollBar:horizontal {
+    background-color: #0003;
+    height: 8px;
+    border-radius: 4px
+}
+
+QScrollBar::handle {
+    background-color: var(--surface2);
+    border-radius: 4px
+}
+
+QScrollBar::handle:hover {
+    background-color: var(--overlay0)
+}
+
+QScrollBar::add-line,
+QScrollBar::sub-line {
+    height: 0;
+    width: 0
+}
+
+QScrollBar::add-page,
+QScrollBar::sub-page {
+    background: none
+}
+
+.tooltip {
+    background-color: var(--surface0);
+    border: 1px solid var(--surface1);
+    border-radius: 4px;
+    color: var(--subtext1);
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 4px;
+    border-style: solid
+}
+
+.notification-dot {
+    background-color: var(--red);
+    border-radius: 50%;
+    min-width: 6px;
+    min-height: 6px;
+    max-width: 6px;
+    max-height: 6px
+}
+
+.glazewm-workspaces {
+    margin: 0;
+    padding: 0 6px
+}
+
+.glazewm-workspaces .ws-btn {
+    font-size: 13px;
+    background-color: transparent;
+    border: none;
+    padding: 4px 8px;
+    margin: 0 3px;
+    color: var(--overlay1);
+    border-radius: 6px
+}
+
+.glazewm-workspaces .ws-btn.active_populated {
+    background: var(--surface1);
+    color: white;
+}
+
+.glazewm-workspaces .ws-btn:hover,
+.glazewm-workspaces .ws-btn.populated:hover {
+    color: var(--text)
+}
+
+.glazewm-workspaces .offline-status {
+    color: var(--red);
+    font-size: 11px;
+    font-weight: 600
+}
+
+.clock-widget {
+    padding: 0 8px
+}
+
+.clock-widget .icon {
+    font-size: 12px;
+    padding-right: 5px
+}
+
+.clock-widget .label {
+    color: var(--text);
+    font-weight: 500
+}
+
+.clock-popup.calendar {
+    min-width: 420px
+}
+
+.clock-popup.calendar .calendar-table,
+.clock-popup.calendar .calendar-table::item {
+    background-color: transparent;
+    color: #a2adc8d9;
+    border: none;
+    outline: none
+}
+
+.clock-popup.calendar .calendar-table::item:selected {
+    background-color: var(--glass-highlight);
+    color: var(--crust);
+    font-weight: 700;
+    border-radius: 12px
+}
+
+.clock-popup.calendar .day-label,
+.clock-popup.calendar .month-label,
+.clock-popup.calendar .year-label,
+.clock-popup.calendar .date-label {
+    font-size: 16px;
+    color: var(--text);
+    font-weight: 700
+}
+
+.clock-popup.calendar .date-label {
+    font-size: 72px;
+    font-weight: 900
+}
+
+.pomodoro-widget {
+    padding: 0 7px
+}
+
+.pomodoro-widget .icon {
+    font-size: 13px;
+    padding-right: 5px
+}
+
+.pomodoro-widget .label.work,
+.pomodoro-widget .icon.work {
+    color: var(--green)
+}
+
+.pomodoro-widget .label.break,
+.pomodoro-widget .icon.break {
+    color: var(--blue)
+}
+
+.pomodoro-widget .label.paused,
+.pomodoro-widget .icon.paused {
+    color: var(--overlay1)
+}
+
+.pomodoro-menu .status {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text)
+}
+
+.pomodoro-menu .session {
+    font-size: 12px;
+    color: var(--overlay1)
+}
+
+.pomodoro-menu .button {
+    background-color: var(--surface0);
+    color: var(--text);
+    border: none;
+    border-radius: 6px;
+    padding: 7px 16px;
+    font-weight: 500
+}
+
+.pomodoro-menu .button.pause {
+    color: var(--green)
+}
+
+.pomodoro-menu .button:hover {
+    background-color: var(--surface1)
+}
+
+.pomodoro-menu .button:pressed {
+    background-color: var(--surface2)
+}
+
+.notes-widget {
+    padding: 0 7px
+}
+
+.notes-widget .label {
+    color: var(--yellow);
+    font-size: 13px;
+    font-weight: 500
+}
+
+.notes-widget .icon {
+    font-size: 14px
+}
+
+
+.notes-menu {
+    min-width: 400px;
+    max-width: 400px
+}
+
+.notes-menu.floating {
+    min-width: 580px;
+    max-width: 580px;
+    min-height: 580px;
+    max-height: 580px
+}
+
+.notes-menu .notes-header {
+    background-color: transparent;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--surface0)
+}
+
+.notes-menu .notes-header .header-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text)
+}
+
+.notes-menu .notes-header .float-button,
+.notes-menu .notes-header .close-button {
+    background: transparent;
+    border: none;
+    color: var(--overlay2);
+    font-size: 15px;
+    padding: 4px 6px;
+    border-radius: 5px
+}
+
+.notes-menu .notes-header .float-button:hover,
+.notes-menu .notes-header .close-button:hover {
+    color: var(--text)
+}
+
+.notes-menu .note-item {
+    background-color: transparent;
+    border-bottom: 1px solid var(--surface0);
+    padding: 8px 10px;
+    border-radius: 6px;
+    margin: 4px 8px
+}
+
+.notes-menu .note-item:hover {
+    background-color: var(--surface0)
+}
+
+.notes-menu .note-item .title {
+    font-size: 13px;
+    color: var(--text);
+    font-weight: 500
+}
+
+.notes-menu .note-item .date {
+    font-size: 11px;
+    color: var(--overlay0);
+    margin-top: 2px
+}
+
+.notes-menu .delete-button {
+    color: var(--red);
+    background: transparent;
+    border: none;
+    font-size: 13px;
+    padding: 4px 7px;
+    border-radius: 4px
+}
+
+.notes-menu .copy-button {
+    color: var(--overlay2);
+    background: transparent;
+    border: none;
+    font-size: 13px;
+    padding: 4px 7px;
+    border-radius: 4px
+}
+
+.notes-menu .note-input {
+    background-color: var(--surface0);
+    border: 1px solid var(--surface1);
+    border-radius: 6px;
+    color: var(--text);
+    font-size: 13px;
+    padding: 6px 10px
+}
+
+.notes-menu .note-input:focus {
+    border-color: var(--glass-ring)
+}
+
+.notes-menu .add-button,
+.notes-menu .cancel-button {
+    background-color: var(--surface0);
+    border: none;
+    border-radius: 6px;
+    color: var(--text);
+    padding: 7px 14px;
+    font-weight: 500
+}
+
+.notes-menu .add-button:hover,
+.notes-menu .cancel-button:hover {
+    background-color: var(--surface1)
+}
+
+.notes-menu .scroll-area {
+    background: transparent;
+    border: none
+}
+
+.notes-menu .empty-list {
+    color: var(--overlay0);
+    font-size: 18px
+}
+
+.todo-widget {
+    padding: 0 7px
+}
+
+.todo-widget .icon {
+    font-size: 14px
+}
+
+.todo-widget .label {
+    font-size: 13px;
+    font-weight: 500
+}
+
+.todo-menu {
+    min-width: 400px;
+    max-width: 400px;
+    min-height: 480px;
+    max-height: 480px
+}
+
+.todo-menu .header .add-task-button,
+.todo-menu .header .tab-buttons {
+    background-color: var(--surface0);
+    border: none;
+    border-radius: 8px;
+    color: var(--text);
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 600
+}
+
+.todo-menu .header .add-task-button:hover,
+.todo-menu .header .tab-buttons:hover {
+    background-color: var(--surface1)
+}
+
+.todo-menu .header .tab-buttons.in-progress,
+.todo-menu .header .tab-buttons.completed {
+    background-color: transparent;
+}
+
+.todo-menu .header .tab-buttons.in-progress:checked {
+    color: var(--teal);
+}
+
+.todo-menu .header .tab-buttons.completed:checked {
+    color: var(--red);
+}
+
+.todo-menu .header .tab-buttons.sort {
+    background-color: var(--surface0);
+    min-height: 22px;
+    min-width: 22px;
+    max-width: 22px;
+    max-height: 22px;
+    padding: 0;
+    margin: 0 6px 0 0;
+    border-radius: 6px
+}
+
+.todo-menu .header .tab-buttons.sort:pressed {
+    background-color: var(--surface1)
+}
+
+.todo-menu .task-item {
+    background-color: var(--surface0);
+    border-radius: 8px;
+    margin: 0 10px 8px;
+    border: 1px solid var(--surface0);
+    padding: 8px 0
+}
+
+.todo-menu .task-item:hover {
+    background-color: var(--surface1)
+}
+
+.todo-menu .task-item.expanded {
+    border-color: var(--surface1);
+}
+
+.todo-menu .task-item .title {
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 0 10px 6px
+}
+
+.todo-menu .task-item .description {
+    color: var(--subtext0);
+    font-size: 11px;
+    padding: 0 10px 6px
+}
+
+.todo-menu .task-item.completed .title,
+.todo-menu .task-item.completed .description {
+    text-decoration: line-through;
+    color: var(--overlay0)
+}
+
+.todo-menu .task-checkbox {
+    background: transparent;
+    border: none;
+    margin-left: 10px;
+    font-size: 16px;
+    color: var(--text)
+}
+
+.todo-menu .task-checkbox:checked {
+    color: var(--teal)
+}
+
+.todo-menu .task-info-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 2px 10px 0
+}
+
+.todo-menu .task-info-row .date-text,
+.todo-menu .task-info-row .category-text {
+    color: var(--overlay1);
+    font-size: 11px;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background-color: var(--surface0);
+    margin-right: 6px
+}
+
+.todo-menu .task-info-row .date-text {
+    background-color: transparent;
+    padding: 0;
+}
+
+.todo-menu .task-info-row .delete-task-button {
+    margin-left: auto
+}
+
+.todo-menu .task-info-row .category-text.default {
+    color: var(--subtext0);
+}
+
+.todo-menu .task-info-row .category-text.important,
+.todo-menu .task-info-row .category-icon.important {
+    color: var(--red);
+    background-color: rgba(243, 139, 168, 0.18);
+}
+
+.todo-menu .task-info-row .category-text.urgent,
+.todo-menu .task-info-row .category-icon.urgent {
+    color: var(--peach);
+    background-color: rgba(250, 179, 135, 0.18);
+}
+
+.todo-menu .task-info-row .category-text.soon,
+.todo-menu .task-info-row .category-icon.soon {
+    color: var(--green);
+    background-color: rgba(166, 227, 161, 0.18);
+}
+
+.todo-menu .task-info-row .category-text.today,
+.todo-menu .task-info-row .category-icon.today {
+    color: var(--yellow);
+    background-color: rgba(249, 226, 175, 0.18);
+}
+
+.todo-menu .task-info-row .delete-task-button {
+    color: var(--text);
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 6px;
+    min-height: 20px;
+    max-height: 20px;
+    font-weight: 600;
+    margin-right: 8px
+}
+
+.todo-menu .task-info-row .delete-task-button:hover {
+    background-color: #f38ba833;
+    color: var(--red)
+}
+
+.todo-menu .no-tasks {
+    color: var(--overlay0);
+    font-size: 16px
+}
+
+.todo-menu .no-tasks-icon {
+    font-size: 64px;
+    color: var(--overlay0)
+}
+
+.todo-menu .app-dialog .title-field,
+.todo-menu .app-dialog .desc-field {
+    background-color: var(--surface0);
+    border: 1px solid var(--surface1);
+    border-radius: 6px;
+    padding: 0 8px;
+    color: var(--text);
+    margin: 10px 0 5px 0;
+    min-height: 32px;
+}
+
+.todo-menu .app-dialog .desc-field {
+    max-height: 60px;
+}
+
+.todo-menu .app-dialog .title-field:focus,
+.todo-menu .app-dialog .desc-field:focus {
+    border-color: var(--glass-ring);
+}
+
+.todo-menu .app-dialog .category-container {
+    margin-top: 8px;
+}
+
+.todo-menu .app-dialog .category-button {
+    background-color: var(--surface0);
+    border: 1px solid var(--surface1);
+    border-radius: 12px;
+    color: var(--subtext0);
+    padding: 4px 12px;
+    margin: 4px 6px 4px 0;
+    min-height: 24px;
+    font-weight: 600;
+    font-size: 11px;
+}
+
+.todo-menu .app-dialog .category-button:hover {
+    background-color: var(--surface1);
+}
+
+.todo-menu .app-dialog .category-button:checked {
+    background-color: var(--glass-highlight);
+    border-color: var(--glass-ring);
+    color: var(--crust);
+}
+
+.todo-menu .app-dialog .category-button.urgent:checked {
+    background-color: rgba(250, 179, 135, 0.28);
+    border-color: var(--peach);
+    color: var(--text);
+}
+
+.todo-menu .app-dialog .category-button.soon:checked {
+    background-color: rgba(166, 227, 161, 0.28);
+    border-color: var(--green);
+    color: var(--text);
+}
+
+.todo-menu .app-dialog .category-button.today:checked {
+    background-color: rgba(249, 226, 175, 0.28);
+    border-color: var(--yellow);
+    color: var(--text);
+}
+
+.todo-menu .app-dialog .category-button.important:checked {
+    background-color: rgba(243, 139, 168, 0.28);
+    border-color: var(--red);
+    color: var(--text);
+}
+
+.todo-menu .app-dialog .buttons-container {
+    margin-top: 16px;
+    border-top: 1px solid var(--surface0);
+    padding: 8px 0 0 0;
+}
+
+.todo-menu .app-dialog .button {
+    background-color: var(--surface0);
+    border: none;
+    border-radius: 6px;
+    color: var(--text);
+    min-width: 80px;
+    min-height: 28px;
+    font-weight: 600;
+    font-size: 12px;
+    margin: 0 0 0 6px;
+}
+
+.todo-menu .app-dialog .button:hover {
+    background-color: var(--surface1);
+}
+
+.todo-menu .app-dialog .button:pressed {
+    background-color: var(--surface2);
+}
+
+.todo-menu .app-dialog .button.add {
+    background-color: var(--glass-primary);
+    color: var(--crust);
+    font-weight: 700;
+}
+
+.todo-menu .app-dialog .button.add:hover {
+    background-color: var(--glass-primary-hover);
+}
+
+.todo-menu .app-dialog .warning-message {
+    background-color: rgba(243, 139, 168, 0.12);
+    border: 1px solid rgba(243, 139, 168, 0.3);
+    border-radius: 6px;
+    color: var(--maroon);
+    padding: 8px 12px;
+    margin: 4px 0;
+}
+
+.claude-usage {
+    padding: 0 7px
+}
+
+.claude-usage .icon {
+    font-size: 15px
+}
+
+.claude-usage .label {
+    font-weight: 500
+}
+
+.claude-usage .stale {
+    color: var(--overlay0)
+}
+
+.claude-usage .status.minor {
+    color: var(--yellow)
+}
+
+.claude-usage .status.major {
+    color: var(--peach)
+}
+
+.claude-usage .status.critical {
+    color: var(--red)
+}
+
+.claude-usage-menu {
+    min-width: 340px;
+    max-width: 340px
+}
+
+.claude-usage-menu .header {
+    background-color: transparent;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--surface0)
+}
+
+.claude-usage-menu .header .text {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text)
+}
+
+.claude-usage-menu .header .refresh {
+    background: transparent;
+    border: none;
+    color: var(--overlay2);
+    font-size: 14px;
+    padding: 4px 6px;
+    border-radius: 6px
+}
+
+.claude-usage-menu .header .refresh:hover {
+    color: var(--text);
+    background-color: var(--surface0)
+}
+
+.claude-usage-menu .status-row {
+    padding: 6px 14px;
+    color: var(--overlay1);
+    font-size: 11px
+}
+
+.claude-usage-menu .section {
+    padding: 8px 14px
+}
+
+.claude-usage-menu .section .title {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--overlay1);
+    padding-bottom: 6px
+}
+
+.claude-usage-menu .progress {
+    background-color: var(--surface0);
+    border-radius: 4px;
+    min-height: 8px;
+    max-height: 8px
+}
+
+.claude-usage-menu .progress .fill {
+    background-color: var(--mauve);
+    border-radius: 4px
+}
+
+.claude-usage-menu .progress.medium .fill {
+    background-color: var(--yellow)
+}
+
+.claude-usage-menu .progress.high .fill {
+    background-color: var(--red)
+}
+
+.claude-usage-menu .period-btn {
+    background-color: var(--surface0);
+    border: none;
+    border-radius: 6px;
+    color: var(--subtext0);
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-right: 4px
+}
+
+.claude-usage-menu .period-btn:hover {
+    background-color: var(--surface1)
+}
+
+.claude-usage-menu .period-btn.active {
+    background-color: var(--glass-highlight);
+    color: var(--crust)
+}
+
+.claude-usage-menu .model-rows {
+    padding-top: 4px
+}
+
+.claude-usage-menu .model-usage {
+    color: var(--subtext0);
+    font-size: 12px;
+    padding: 3px 0
+}
+
+.notification-widget {
+    padding: 0 5px
+}
+
+.notification-widget .icon {
+    font-size: 14px;
+    color: var(--overlay2)
+}
+
+.notification-widget .icon.new-notification {
+    color: var(--blue)
+}
+
+.notification-widget .label.new-notification {
+    color: var(--blue);
+    font-weight: 600
+}
+
+.github-widget {
+    padding: 0 5px
+}
+
+.github-widget .icon {
+    font-size: 15px;
+    color: var(--overlay2)
+}
+
+.github-widget .icon.new-notification {
+    color: var(--red)
+}
+
+.github-menu {
+    max-height: 500px;
+    min-height: 480px;
+    min-width: 420px
+}
+
+.github-menu .header {
+    border-bottom: 1px solid var(--surface0);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 12px;
+    color: var(--text)
+}
+
+.github-menu .footer {
+    border-top: 1px solid var(--surface0);
+    padding: 6px 10px 8px
+}
+
+.github-menu .footer .label {
+    font-size: 11px;
+    color: var(--overlay1)
+}
+
+.github-menu .contents .item {
+    min-height: 42px;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--surface0)
+}
+
+.github-menu .contents .item .title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--subtext1)
+}
+
+.github-menu .contents .item .description {
+    font-size: 11px;
+    color: var(--overlay1);
+    margin-top: 2px
+}
+
+.github-menu .contents .item.new .title,
+.github-menu .contents .item.new .description {
+    color: var(--text)
+}
+
+.github-menu .contents .item .icon {
+    font-size: 15px;
+    padding: 0 6px;
+    color: var(--overlay1)
+}
+
+.github-menu .contents .item.new .icon {
+    color: var(--green)
+}
+
+.traffic-widget {
+    padding: 0 5px
+}
+
+.traffic-widget .label {
+    font-size: 12px;
+    color: var(--subtext0);
+    font-weight: 500
+}
+
+.traffic-menu {
+    min-width: 280px
+}
+
+.traffic-menu .header .title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    padding: 10px
+}
+
+.traffic-menu .download-speed-value,
+.traffic-menu .upload-speed-value {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--subtext1)
+}
+
+.traffic-menu .internet-info.connected {
+    color: var(--green);
+    border-radius: 6px
+}
+
+.traffic-menu .internet-info.disconnected {
+    color: var(--red);
+    border-radius: 6px
+}
+
+.traffic-menu .data-text {
+    font-size: 12px;
+    color: var(--overlay1)
+}
+
+.traffic-menu .data-value {
+    font-weight: 600;
+    font-size: 12px;
+    color: var(--text)
+}
+
+.traffic-menu .section-title {
+    font-size: 11px;
+    color: var(--overlay1);
+    font-weight: 600
+}
+
+.cpu-widget {
+    padding: 0 5px
+}
+
+.memory-widget {
+    padding: 0 5px
+}
+
+.disk-widget {
+    padding: 0 5px
+}
+
+.gpu-widget {
+    padding: 0 5px
+}
+
+.cpu-widget .icon {
+    font-size: 13px
+}
+
+.memory-widget .icon {
+    font-size: 13px
+}
+
+.disk-widget .icon {
+    font-size: 13px
+}
+
+.gpu-widget .icon {
+    font-size: 13px
+}
+
+.cpu-widget .label,
+.memory-widget .label,
+.disk-widget .label,
+.gpu-widget .label {
+    color: var(--text);
+    font-weight: 500
+}
+
+.cpu-widget .label.status-low,
+.memory-widget .label.status-low,
+.gpu-widget .label.status-low {
+    color: var(--green)
+}
+
+.cpu-widget .label.status-medium,
+.memory-widget .label.status-medium,
+.gpu-widget .label.status-medium {
+    color: var(--yellow)
+}
+
+.cpu-widget .label.status-high,
+.memory-widget .label.status-high,
+.gpu-widget .label.status-high {
+    color: var(--peach)
+}
+
+.cpu-widget .label.status-critical,
+.memory-widget .label.status-critical,
+.gpu-widget .label.status-critical {
+    color: var(--red)
+}
+
+.disk-widget .label.status-low {
+    color: var(--green)
+}
+
+.disk-widget .label.status-medium {
+    color: var(--yellow)
+}
+
+.disk-widget .label.status-high {
+    color: var(--peach)
+}
+
+.disk-widget .label.status-critical {
+    color: var(--red)
+}
+
+.cpu-popup,
+.memory-popup,
+.gpu-popup {
+    min-width: 360px
+}
+
+.cpu-popup .header .text,
+.memory-popup .header .text,
+.gpu-popup .header .text {
+    font-size: 15px;
+    color: var(--text);
+    font-weight: 600;
+    padding: 10px
+}
+
+.cpu-popup .stats,
+.memory-popup .stats,
+.gpu-popup .stats {
+    padding: 10px
+}
+
+.cpu-popup .stats .stat-label,
+.memory-popup .stats .stat-label,
+.gpu-popup .stats .stat-label {
+    font-size: 12px;
+    color: var(--overlay1);
+    font-weight: 500
+}
+
+.cpu-popup .stats .stat-value,
+.memory-popup .stats .stat-value,
+.gpu-popup .stats .stat-value {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text)
+}
+
+.cpu-popup .cpu-graph {
+    color: var(--mauve)
+}
+
+.memory-popup .memory-graph {
+    color: var(--blue)
+}
+
+.gpu-popup .gpu-graph {
+    color: var(--pink)
+}
+
+.cpu-popup .cpu-graph-grid,
+.memory-popup .memory-graph-grid,
+.gpu-popup .gpu-graph-grid {
+    color: var(--surface0)
+}
+
+.brightness-widget {
+    padding: 0 5px
+}
+
+.brightness-widget .icon {
+    font-size: 14px;
+    padding: 0 5px
+}
+
+.brightness-menu {
+    min-width: 240px
+}
+
+.brightness-slider {
+    border: none
+}
+
+.volume-widget {
+    padding: 0 5px
+}
+
+.volume-widget .icon {
+    font-size: 14px;
+    margin-right: 3px;
+    padding: 0 3px
+}
+
+.volume-widget .label {
+    font-weight: 500
+}
+
+.volume-widget .label.muted,
+.volume-widget .icon.muted {
+    color: var(--overlay0)
+}
+
+.audio-menu {
+    min-width: 300px
+}
+
+.audio-menu .system-volume-container .volume-slider {
+    border: none
+}
+
+.audio-menu .audio-container .device {
+    background: transparent;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 12px
+}
+
+.audio-menu .audio-container .device:hover {
+    background-color: var(--surface1);
+}
+
+.audio-menu .audio-container .device.selected {
+    background-color: var(--surface2);
+}
+
+.bluetooth-widget {
+    padding: 0 5px
+}
+
+.bluetooth-widget .icon {
+    font-size: 15px
+}
+
+.bluetooth-widget .icon.bt-connected {
+    color: var(--sapphire)
+}
+
+.bluetooth-menu {
+    min-width: 420px;
+    max-width: 420px;
+    min-height: 360px;
+    max-height: 540px
+}
+
+.bluetooth-menu .header {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--surface0)
+}
+
+.bluetooth-menu .header .title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text)
+}
+
+.bluetooth-menu .header .power-button {
+    background-color: var(--surface0);
+    border: none;
+    border-radius: 12px;
+    color: var(--text);
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 600
+}
+
+.bluetooth-menu .header .power-button:hover {
+    background-color: var(--surface1)
+}
+
+.bluetooth-menu .section {
+    padding: 8px 14px
+}
+
+.bluetooth-menu .section-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--overlay1);
+    padding-bottom: 4px
+}
+
+.bluetooth-menu .bluetooth-item {
+    min-height: 48px;
+    padding: 10px 14px;
+    margin: 4px 0;
+    border-radius: 10px
+}
+
+.bluetooth-menu .bluetooth-item:hover {
+    background-color: var(--surface0);
+}
+
+.bluetooth-menu .bluetooth-item.active {
+    background-color: var(--surface1);
+}
+
+.bluetooth-menu .battery-icon.empty,
+.bluetooth-menu .battery-icon.low {
+    color: var(--red)
+}
+
+.bluetooth-menu .battery-icon.medium {
+    color: var(--yellow)
+}
+
+.bluetooth-menu .battery-icon.high,
+.bluetooth-menu .battery-icon.full {
+    color: var(--green)
+}
+
+.bluetooth-menu .footer {
+    font-size: 11px;
+    padding: 10px 14px;
+    color: var(--overlay1);
+    border-top: 1px solid var(--surface0)
+}
+
+.bluetooth-menu .settings-button {
+    background: transparent;
+    border: none;
+    color: var(--overlay1);
+    font-weight: 600;
+    border-radius: 6px;
+    padding: 4px 8px
+}
+
+.bluetooth-menu .settings-button:hover {
+    color: var(--text);
+    background-color: var(--surface0)
+}
+
+.bluetooth-menu .scan-icon {
+    font-family: "Segoe Fluent Icons";
+    color: var(--overlay1);
+    font-size: 13px;
+    padding: 4px 8px;
+    border-radius: 6px
+}
+
+.bluetooth-menu .scan-icon:hover {
+    color: var(--text);
+    background-color: var(--surface0)
+}
+
+.wifi-widget {
+    padding: 0 5px
+}
+
+.wifi-widget .icon {
+    font-size: 15px
+}
+
+.wifi-menu {
+    min-width: 460px;
+    max-width: 460px;
+    min-height: 420px;
+    max-height: 560px
+}
+
+.wifi-menu .header {
+    font-size: 15px;
+    font-weight: 700;
+    padding: 14px 16px;
+    color: var(--text);
+    border-bottom: 1px solid var(--surface0)
+}
+
+.wifi-menu .wifi-list {
+    background: transparent;
+    border: none;
+    padding: 6px
+}
+
+.wifi-menu .progress-bar {
+    background-color: var(--surface0);
+    height: 2px
+}
+
+.wifi-menu .error-message {
+    color: var(--red);
+    font-size: 12px;
+    padding: 10px 16px
+}
+
+.wifi-menu .wifi-item {
+    min-height: 50px;
+    padding: 10px 14px;
+    margin: 5px 8px;
+    border-radius: 10px
+}
+
+.wifi-menu .wifi-item:hover {
+    background-color: var(--surface0);
+}
+
+.wifi-menu .wifi-item[active=true] {
+    background-color: var(--surface1);
+}
+
+.wifi-menu .wifi-item .icon {
+    font-family: "Segoe Fluent Icons";
+    font-size: 26px;
+    margin-right: 12px;
+    color: var(--sky)
+}
+
+.wifi-menu .wifi-item .name {
+    font-size: 14px;
+    font-weight: 600
+}
+
+.wifi-menu .wifi-item .connect {
+    background-color: var(--surface1);
+    padding: 6px 18px;
+    border-radius: 6px;
+    font-size: 12px;
+    border: none;
+    font-weight: 600
+}
+
+.wifi-menu .wifi-item .connect:hover {
+    background-color: var(--surface2);
+}
+
+.wifi-menu .footer {
+    font-size: 11px;
+    padding: 10px 16px;
+    color: var(--overlay1);
+    border-top: 1px solid var(--surface0)
+}
+
+.wifi-menu .footer .settings-button {
+    background: transparent;
+    border: none;
+    color: var(--overlay1);
+    font-weight: 600;
+    border-radius: 6px;
+    padding: 4px 8px
+}
+
+.wifi-menu .footer .settings-button:hover {
+    color: var(--text);
+    background-color: var(--surface0)
+}
+
+.wifi-menu .footer .refresh-icon {
+    font-family: "Segoe Fluent Icons";
+    color: var(--overlay1);
+    font-size: 14px;
+    padding: 4px 8px;
+    border-radius: 6px
+}
+
+.wifi-menu .footer .refresh-icon:hover {
+    color: var(--text);
+    background-color: var(--surface0)
+}
+
+.open-meteo-widget {
+    padding: 0 7px
+}
+
+.open-meteo-widget .icon {
+    font-size: 16px;
+    color: #ffffffd9
+}
+
+.open-meteo-widget .label {
+    font-size: 13px;
+    color: var(--text);
+    padding-left: 4px;
+    font-weight: 500
+}
+
+.open-meteo-card {
+    border-radius: 12px;
+    min-width: 500px
+}
+
+.open-meteo-card-today .label {
+    font-size: 12px;
+    color: var(--subtext0)
+}
+
+.open-meteo-card-today .label.location {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text)
+}
+
+.open-meteo-card-day {
+    border: 1px solid var(--surface1);
+    border-radius: 8px;
+    background-color: transparent;
+    padding: 8px
+}
+
+.open-meteo-card-day:hover {
+    background-color: var(--surface0);
+}
+
+.open-meteo-card-day.active {
+    background-color: var(--surface0);
+    border-color: var(--surface2);
+}
+
+.open-meteo-card-day .day-name {
+    font-size: 11px;
+    color: var(--overlay1);
+    font-weight: 600
+}
+
+.open-meteo-card-day .day-temp-max {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text)
+}
+
+.open-meteo-card-day .day-temp-min {
+    font-size: 12px;
+    color: var(--subtext0)
+}
+
+.open-meteo-card .hourly-container {
+    background: transparent;
+    border: none;
+    min-height: 120px
+}
+
+.open-meteo-card .hourly-data {
+    font-size: 11px;
+    font-weight: 700
+}
+
+.open-meteo-card .hourly-data.temperature {
+    background-color: var(--yellow)
+}
+
+.open-meteo-card .hourly-data.rain {
+    background-color: var(--blue)
+}
+
+.open-meteo-card .hourly-data.snow {
+    background-color: var(--sapphire)
+}
+
+.open-meteo-card .hourly-data-button {
+    border-radius: 4px;
+    min-height: 24px;
+    min-width: 24px;
+    max-width: 24px;
+    max-height: 24px;
+    font-size: 14px;
+    color: #ffffff4d;
+    border: 1px solid transparent
+}
+
+.open-meteo-card .hourly-data-button.active {
+    background: var(--surface1);
+    color: var(--text);
+    border: 1px solid var(--surface2)
+}
+
+.open-meteo-card .search-input {
+    border: 1px solid var(--surface1);
+    border-radius: 8px;
+    color: var(--text);
+    font-size: 13px;
+    padding: 8px 12px
+}
+
+.open-meteo-card .search-input:focus {
+    border-color: var(--glass-ring);
+}
+
+.open-meteo-card .search-results {
+    background: transparent;
+    color: var(--text);
+    font-size: 13px
+}
+
+.open-meteo-card .search-results::item {
+    padding: 6px 10px;
+    border-radius: 6px;
+    margin: 2px 6px
+}
+
+.open-meteo-card .search-results::item:hover {
+    background-color: var(--surface0);
+}
+
+.systray {
+    background: transparent;
+    border: none
+}
+
+.systray .button {
+    border-radius: 4px;
+    padding: 2px
+}
+
+.systray .button:hover {
+    background: var(--surface0)
+}
+
+.systray .unpinned-visibility-btn {
+    border-radius: 4px;
+    height: 20px;
+    width: 16px;
+    border: none
+}
+
+.systray .unpinned-visibility-btn:hover {
+    background: var(--surface0)
+}
+
+.systray .label {
+    color: var(--mauve)
+}
+
+.systray .icon {
+    color: var(--mauve)
+}
+
+.recycle-bin-widget {
+    padding: 0;
+    margin: 4px 2px;
+    border-radius: 8px
+}
+
+.recycle-bin-widget .icon {
+    font-size: 16px;
+    margin-right: 6px
+}
+
+.recycle-bin-widget .label {
+    color: var(--text);
+    font-weight: 500
+}
+
+.recycle-bin-widget .icon.bin-empty {
+    color: var(--green)
+}
+
+.recycle-bin-widget .label.bin-empty {
+    color: var(--subtext0)
+}
+
+.recycle-bin-widget .icon.bin-filled {
+    color: var(--red)
+}
+
+.recycle-bin-widget .label.bin-filled {
+    color: var(--lavender);
+    font-weight: 700
+}
+
+.wallpapers-widget .icon {
+    font-size: 16px;
+    padding: 0 8px
+}
+
+.battery-widget {
+    padding: 0 5px
+}
+
+.battery-widget .label {
+    font-weight: 500
+}
+
+.battery-widget .label.status-critical {
+    color: var(--red)
+}
+
+.battery-widget .label.status-low {
+    color: var(--peach)
+}
+
+.battery-widget .label.status-medium {
+    color: var(--yellow)
+}
+
+.battery-widget .label.status-high,
+.battery-widget .label.status-full {
+    color: var(--green)
+}
+
+.battery-widget .label.status-charging {
+    color: var(--teal)
+}
+
+.battery-widget .icon.status-charging.blink {
+    color: var(--teal)
+}
+
+.battery-widget .progress-container {
+    padding: 0 2px
+}
+
+.control-center-widget {
+    padding: 0 5px
+}
+
+.control-center-widget .icon {
+    font-family: "Segoe Fluent Icons";
+    color: var(--text);
+    font-size: 15px
+}
+
+.control-center-menu {
+    min-width: 320px;
+    max-width: 320px
+}
+
+.control-center-menu .section {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--surface0)
+}
+
+.control-center-menu .section.media {
+    border-bottom: none
+}
+
+.control-center-menu .section.system-controls {
+    padding: 12px 14px
+}
+
+.control-center-menu .section.system-controls .button {
+    font-family: "Segoe Fluent Icons";
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    padding: 4px 8px;
+    color: var(--text)
+}
+
+.control-center-menu .section.system-controls .button:hover {
+    background-color: var(--surface0)
+}
+
+.control-center-menu .section.system-controls .button.profile-image {
+    border-radius: 50%
+}
+
+.control-center-menu .section.quick-actions .button {
+    background-color: var(--surface0);
+    border: 1px solid var(--surface0);
+    border-radius: 10px;
+    padding: 10px 8px;
+    margin: 3px
+}
+
+.control-center-menu .section.quick-actions .button:hover {
+    background-color: var(--surface1)
+}
+
+.control-center-menu .section.quick-actions .button.active {
+    background-color: var(--glass-highlight);
+    border-color: var(--glass-ring)
+}
+
+.control-center-menu .section.quick-actions .button.active .icon,
+.control-center-menu .section.quick-actions .button.active .title {
+    color: var(--crust)
+}
+
+.control-center-menu .section.quick-actions .button .icon {
+    font-family: "Segoe Fluent Icons";
+    font-size: 16px;
+    color: var(--text)
+}
+
+.control-center-menu .section.quick-actions .button .title {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--subtext0);
+    padding-top: 4px
+}
+
+.control-center-menu .section.sliders .slider {
+    padding: 6px 0
+}
+
+.control-center-menu .section.sliders .slider .icon {
+    font-family: "Segoe Fluent Icons";
+    color: var(--text)
+}
+
+.control-center-menu .section.sliders .slider .source-selector {
+    font-family: "Segoe Fluent Icons";
+    background: transparent;
+    border: none;
+    color: var(--overlay1);
+    border-radius: 6px;
+    padding: 4px
+}
+
+.control-center-menu .section.sliders .slider .source-selector:hover {
+    background-color: var(--surface0);
+    color: var(--text)
+}
+
+.control-center-menu .section.power .button.plan-name,
+.control-center-menu .section.power .button.mode-name {
+    background-color: var(--surface0);
+    border: none;
+    border-radius: 8px;
+    color: var(--text);
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 500
+}
+
+.control-center-menu .section.power .button.plan-name:hover,
+.control-center-menu .section.power .button.mode-name:hover {
+    background-color: var(--surface1)
+}
+
+.control-center-menu .section.media .button {
+    background-color: var(--surface0);
+    border: none;
+    border-radius: 50%;
+    color: var(--text);
+    min-width: 32px;
+    max-width: 32px;
+    min-height: 32px;
+    max-height: 32px
+}
+
+.control-center-menu .section.media .button:hover {
+    background-color: var(--surface1)
+}
+
+.control-center-menu .section.media .button.play {
+    background-color: var(--glass-primary);
+    color: var(--crust)
+}
+
+.control-center-menu .context-menu {
+    background: var(--glass-gradient);
+    border: 1px solid var(--surface1)
+}
+
+.media-lite-widget {
+    padding: 0 7px
+}
+
+.media-lite-widget .thumbnail {
+    border-radius: 4px
+}
+
+.media-lite-widget .text {
+    color: var(--text)
+}
+
+.media-lite-widget .title {
+    font-weight: 600;
+    font-size: 12px
+}
+
+.media-lite-widget .artist {
+    color: var(--overlay1);
+    font-size: 11px
+}
+
+.media-lite-menu {
+    min-width: 320px;
+    max-width: 320px
+}
+
+.media-lite-menu .header {
+    padding: 12px 14px 4px
+}
+
+.media-lite-menu .thumbnail {
+    border-radius: 12px
+}
+
+.media-lite-menu .title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text)
+}
+
+.media-lite-menu .artist {
+    font-size: 12px;
+    color: var(--subtext0)
+}
+
+.media-lite-menu .source {
+    font-size: 11px;
+    color: var(--overlay1)
+}
+
+.media-lite-menu .controls {
+    padding: 10px 14px
+}
+
+.media-lite-menu .btn {
+    font-family: "Segoe Fluent Icons";
+    background: transparent;
+    border: none;
+    border-radius: 50%;
+    color: var(--text);
+    min-width: 36px;
+    max-width: 36px;
+    min-height: 36px;
+    max-height: 36px
+}
+
+.media-lite-menu .btn:hover {
+    background-color: var(--surface0)
+}
+
+.media-lite-menu .btn.play {
+    background-color: var(--glass-primary);
+    color: var(--crust);
+    min-width: 46px;
+    max-width: 46px;
+    min-height: 46px;
+    max-height: 46px
+}
+
+.media-lite-menu .btn.play:hover {
+    background-color: var(--glass-primary-hover)
+}
+
+.media-lite-menu .btn.active {
+    color: var(--mauve)
+}
+
+.media-lite-menu .btn.disabled {
+    color: var(--overlay0)
+}
+
+.media-lite-menu .media-timeline-container {
+    padding: 4px 14px
+}
+
+.media-lite-menu .playback-time {
+    font-size: 10px;
+    color: var(--overlay1)
+}
+
+.media-lite-menu .progress-slider {
+    border: none
+}
+
+.media-lite-menu .volume-button {
+    font-family: "Segoe Fluent Icons";
+    background: transparent;
+    border: none;
+    color: var(--text);
+    border-radius: 6px;
+    padding: 4px
+}
+
+.media-lite-menu .volume-button:hover {
+    background-color: var(--surface0)
+}
+
+.media-lite-menu .volume-button.muted {
+    color: var(--overlay0)
+}
+
+.wallpapers-gallery-buttons {
+    background-color: var(--surface0);
+    color: var(--text);
+    border: none;
+    font-size: 14px;
+    padding: 8px 0;
+    border-radius: 8px;
+    margin: 0 8px 8px 8px;
+}
+
+.wallpapers-gallery-buttons:hover {
+    background-color: var(--surface1);
+}
+
+.wallpapers-gallery-image {
+    border: 3px solid transparent;
+    border-radius: 16px;
+}
+
+.wallpapers-gallery-image:hover {
+    border: 3px solid var(--surface2);
+}
+
+.wallpapers-gallery-image.focused {
+    border: 3px solid var(--glass-ring);
+}
+
+.power-menu-widget .label {
+    color: var(--red);
+    font-size: 14px
+}
+
+.power-menu-overlay .uptime {
+    font-size: 14px;
+    margin-bottom: 12px;
+    color: var(--overlay2);
+    font-weight: 600
+}
+
+.power-menu-popup {
+    padding: 28px;
+    border-radius: 12px;
+    border: 1px solid var(--surface0)
+}
+
+.power-menu-popup .profile-info {
+    padding: 0 0 16px;
+    border-bottom: 1px solid var(--surface0);
+    margin-bottom: 14px
+}
+
+.power-menu-popup .profile-info .profile-username {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text)
+}
+
+.power-menu-popup .profile-info .profile-account-type {
+    font-size: 12px;
+    color: var(--overlay1)
+}
+
+.power-menu-popup .button {
+    padding: 0;
+    min-width: 130px;
+    max-width: 130px;
+    min-height: 90px;
+    border-radius: 10px;
+    background-color: var(--surface0);
+    border: 1px solid var(--surface0);
+    margin: 6px
+}
+
+.power-menu-popup .button.hover {
+    background-color: var(--surface1);
+    border-color: var(--glass-ring)
+}
+
+.power-menu-popup .button .label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--subtext1);
+    margin-bottom: 6px
+}
+
+.power-menu-popup .button .icon {
+    font-size: 28px;
+    color: var(--overlay2);
+    padding-top: 6px;
+    font-family: "JetBrainsMono NFP"
+}
+
+.power-menu-popup .button.hover .label,
+.power-menu-popup .button.hover .icon {
+    color: var(--text)
+}
+
+.power-menu-popup .button.cancel .icon {
+    color: #f38ba880
+}
+
+.power-menu-popup .button.cancel .label {
+    color: var(--red)
+}
+
+.power-menu-popup .button.shutdown .icon {
+    color: #89b4fa80
+}
+
+.power-menu-popup .button.shutdown .label {
+    color: var(--blue)
+}
+
+/* Per-widget hover accent colours, consolidated here deliberately.
+   The underlying qt-css-engine (a third-party PyQt6 stylesheet-animation
+   library YASB uses, not real Qt QSS) failed to register these hover
+   transitions when they lived next to each widget's other rules earlier in
+   the file - verified empirically (byte-identical rule, only its position
+   changed) across multiple isolated tests. Placed together at the very end,
+   every one of them fires reliably. Don't move these back upstream without
+   re-testing - it's a real engine quirk, not stylistic preference. */
+.clock-widget .widget-container:hover {
+    background-color: rgba(137, 180, 250, 0.22);
+}
+
+.notes-widget .widget-container:hover {
+    background-color: rgba(249, 226, 175, 0.22);
+}
+
+.todo-widget .widget-container:hover {
+    background-color: rgba(148, 226, 213, 0.22);
+}
+
+.claude-usage .widget-container:hover {
+    background-color: rgba(203, 166, 247, 0.22);
+}
+
+.traffic-widget .widget-container:hover {
+    background-color: rgba(137, 220, 235, 0.22);
+}
+
+.cpu-widget .widget-container:hover {
+    background-color: rgba(203, 166, 247, 0.22);
+}
+
+.memory-widget .widget-container:hover {
+    background-color: rgba(137, 180, 250, 0.22);
+}
+
+.disk-widget .widget-container:hover {
+    background-color: rgba(116, 199, 236, 0.22);
+}
+
+.gpu-widget .widget-container:hover {
+    background-color: rgba(245, 194, 231, 0.22);
+}
+
+.brightness-widget .widget-container:hover {
+    background-color: rgba(249, 226, 175, 0.22);
+}
+
+.volume-widget .widget-container:hover {
+    background-color: rgba(148, 226, 213, 0.22);
+}
+
+.bluetooth-widget .widget-container:hover {
+    background-color: rgba(137, 180, 250, 0.22);
+}
+
+.wifi-widget .widget-container:hover {
+    background-color: rgba(137, 220, 235, 0.22);
+}
+
+.wallpapers-widget .widget-container:hover {
+    background-color: rgba(203, 166, 247, 0.22);
+}
+
+.power-menu-widget .widget-container:hover {
+    background-color: rgba(243, 139, 168, 0.22);
+}
